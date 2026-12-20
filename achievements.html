@@ -1,917 +1,575 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="description" content="Achievements — Ali Asghar Ebrahimi">
+    <meta name="author" content="Ali Asghar Ebrahimi">
 
-    <meta
-        name="description"
-        content="Achievements — Ali Asghar Ebrahimi"
-    >
+    <title>Achievements — Ali Asghar Ebrahimi</title>
 
-    <meta
-        name="author"
-        content="Ali Asghar Ebrahimi"
-    >
-
-    <title>
-        Achievements — Ali Asghar Ebrahimi
-    </title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-
         :root {
-
-            --background: #05070d;
-
-            --text: #f5f7fa;
-
-            --muted: #8c96a8;
-
-            --cyan: #00f5d4;
-
-            --blue: #4cc9f0;
-
-            --purple: #8b5cf6;
-
-            --border:
-                rgba(255, 255, 255, 0.09);
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --navy: #101b32;
+            --navy-light: #1c2b49;
+            --text: #17243b;
+            --muted: #718096;
+            --cyan: #00bfa6;
+            --blue: #4285f4;
+            --purple: #8067e8;
+            --border: rgba(25, 45, 75, 0.09);
         }
-
 
         html {
             scroll-behavior: smooth;
         }
 
-
         body {
-
             min-height: 100vh;
-
-            font-family:
-                Inter,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             color: var(--text);
 
             background:
-
-                radial-gradient(
-                    circle at 15% 20%,
-                    rgba(0, 245, 212, 0.10),
-                    transparent 30%
-                ),
-
-                radial-gradient(
-                    circle at 85% 25%,
-                    rgba(139, 92, 246, 0.12),
-                    transparent 30%
-                ),
-
-                radial-gradient(
-                    circle at 50% 100%,
-                    rgba(76, 201, 240, 0.08),
-                    transparent 35%
-                ),
-
+                radial-gradient(circle at 15% 20%, rgba(0, 191, 166, 0.09), transparent 30%),
+                radial-gradient(circle at 85% 25%, rgba(128, 103, 232, 0.09), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(66, 133, 244, 0.06), transparent 35%),
                 var(--background);
 
             overflow-x: hidden;
         }
 
-
-        /* =========================================
-           GRID BACKGROUND
-        ========================================= */
-
         body::before {
-
             content: "";
-
             position: fixed;
-
             inset: 0;
 
             background-image:
+                linear-gradient(rgba(25, 45, 75, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(25, 45, 75, 0.025) 1px, transparent 1px);
 
-                linear-gradient(
-                    rgba(255, 255, 255, 0.025) 1px,
-                    transparent 1px
-                ),
-
-                linear-gradient(
-                    90deg,
-                    rgba(255, 255, 255, 0.025) 1px,
-                    transparent 1px
-                );
-
-            background-size: 60px 60px;
-
+            background-size: 55px 55px;
             pointer-events: none;
-
             z-index: -1;
         }
 
-
-        /* =========================================
-           NAVIGATION
-        ========================================= */
+        /* NAVIGATION */
 
         .navbar {
-
             position: fixed;
-
             top: 20px;
-
             left: 50%;
-
             transform: translateX(-50%);
 
-            width:
-                min(
-                    1250px,
-                    calc(100% - 30px)
-                );
-
+            width: min(1250px, calc(100% - 30px));
             padding: 15px 20px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
             gap: 25px;
 
-            background:
-                rgba(5, 7, 13, 0.78);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
 
-            backdrop-filter:
-                blur(22px);
+            border: 1px solid var(--border);
+            border-radius: 17px;
 
-            -webkit-backdrop-filter:
-                blur(22px);
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 15px 50px
-                rgba(0, 0, 0, 0.30);
-
+            box-shadow: 0 8px 30px rgba(20, 35, 60, 0.06);
             z-index: 1000;
         }
 
-
         .logo {
-
-            color: var(--text);
-
+            color: var(--navy);
             text-decoration: none;
-
             font-size: 16px;
-
             font-weight: 750;
-
             white-space: nowrap;
         }
-
 
         .logo span {
             color: var(--cyan);
         }
 
-
         .nav-links {
-
             display: flex;
-
             align-items: center;
-
             gap: 4px;
-
             overflow-x: auto;
-
             scrollbar-width: none;
         }
-
 
         .nav-links::-webkit-scrollbar {
             display: none;
         }
 
-
         .nav-links a {
-
             color: var(--muted);
-
             text-decoration: none;
-
             font-size: 12px;
-
             font-weight: 600;
-
             white-space: nowrap;
-
             padding: 9px 11px;
-
             border-radius: 9px;
-
             transition: 0.25s ease;
         }
 
-
-        .nav-links a:hover {
-
-            color: var(--text);
-
-            background:
-                rgba(0, 245, 212, 0.08);
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--navy);
+            background: rgba(0, 191, 166, 0.09);
         }
 
-
-        /* =========================================
-           MAIN
-        ========================================= */
+        /* MAIN */
 
         main {
-
-            width:
-                min(
-                    1000px,
-                    calc(100% - 36px)
-                );
-
-            margin:
-                0 auto;
-
-            padding:
-                170px 0 100px;
+            width: min(1000px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 170px 0 100px;
         }
 
-
-        /* =========================================
-           PAGE HEADER
-        ========================================= */
+        /* PAGE HEADER */
 
         .page-header {
-
-            margin-bottom:
-                55px;
+            margin-bottom: 55px;
         }
-
 
         .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
 
-            display:
-                inline-flex;
+            padding: 9px 15px;
+            margin-bottom: 25px;
 
-            align-items:
-                center;
+            color: #009e8b;
+            background: rgba(0, 191, 166, 0.07);
+            border: 1px solid rgba(0, 191, 166, 0.18);
+            border-radius: 999px;
 
-            gap:
-                10px;
-
-            padding:
-                9px 15px;
-
-            margin-bottom:
-                25px;
-
-            color:
-                var(--cyan);
-
-            background:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.045
-                );
-
-            border:
-                1px solid
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.18
-                );
-
-            border-radius:
-                999px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                650;
+            font-size: 12px;
+            font-weight: 650;
         }
-
 
         .status-dot {
-
-            width:
-                7px;
-
-            height:
-                7px;
-
-            border-radius:
-                50%;
-
-            background:
-                var(--cyan);
-
-            box-shadow:
-                0 0 14px
-                var(--cyan);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 191, 166, 0.4);
         }
-
 
         .page-header h1 {
+            font-size: clamp(48px, 8vw, 82px);
+            line-height: 0.95;
+            letter-spacing: -0.06em;
+            margin-bottom: 24px;
 
-            font-size:
-                clamp(
-                    48px,
-                    8vw,
-                    82px
-                );
-
-            line-height:
-                0.95;
-
-            letter-spacing:
-                -0.06em;
-
-            margin-bottom:
-                24px;
-
-            background:
-
-                linear-gradient(
-                    110deg,
-                    #ffffff 10%,
-                    #a8fff3 48%,
-                    #8b5cf6 100%
-                );
-
-            -webkit-background-clip:
-                text;
-
-            background-clip:
-                text;
-
-            color:
-                transparent;
+            background: linear-gradient(110deg, #14233e 10%, #087e83 55%, #8067e8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-
 
         .page-header p {
-
-            max-width:
-                700px;
-
-            color:
-                var(--muted);
-
-            font-size:
-                16px;
-
-            line-height:
-                1.8;
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
         }
 
+        /* ACHIEVEMENT CARDS */
 
-        /* =========================================
-           ACHIEVEMENT
-        ========================================= */
+        .achievements-list {
+            display: grid;
+            gap: 24px;
+        }
 
         .achievement {
+            position: relative;
+            padding: 38px;
 
-            position:
-                relative;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
 
-            padding:
-                42px;
-
-            background:
-
-                linear-gradient(
-                    145deg,
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        0.055
-                    ),
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        0.012
-                    )
-                );
-
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
-                22px;
-
-            backdrop-filter:
-                blur(18px);
-
-            -webkit-backdrop-filter:
-                blur(18px);
-
-            overflow:
-                hidden;
-
-            transition:
-                0.3s ease;
+            box-shadow: 0 12px 35px rgba(20, 35, 60, 0.045);
+            overflow: hidden;
+            transition: 0.3s ease;
         }
 
+        .achievement::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+
+            background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+            opacity: 0.8;
+        }
 
         .achievement:hover {
-
-            transform:
-                translateY(-5px);
-
-            border-color:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.30
-                );
-
-            box-shadow:
-
-                0 20px 55px
-                rgba(
-                    0,
-                    0,
-                    0,
-                    0.30
-                ),
-
-                0 0 35px
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.05
-                );
+            transform: translateY(-5px);
+            border-color: rgba(0, 191, 166, 0.3);
+            box-shadow: 0 20px 45px rgba(20, 35, 60, 0.09);
         }
-
 
         .achievement-number {
-
-            color:
-                var(--cyan);
-
-            font-size:
-                12px;
-
-            font-weight:
-                750;
-
-            letter-spacing:
-                0.08em;
-
-            margin-bottom:
-                18px;
+            color: #009e8b;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.08em;
+            margin-bottom: 17px;
         }
-
 
         .achievement h2 {
-
-            color:
-                var(--text);
-
-            font-size:
-                clamp(
-                    27px,
-                    5vw,
-                    42px
-                );
-
-            line-height:
-                1.15;
-
-            letter-spacing:
-                -0.04em;
-
-            margin-bottom:
-                20px;
+            color: var(--navy);
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+            margin-bottom: 18px;
         }
-
 
         .achievement h2 span {
-
-            color:
-                var(--cyan);
+            color: #009e8b;
         }
-
 
         .achievement-description {
-
-            max-width:
-                780px;
-
-            color:
-                var(--muted);
-
-            font-size:
-                16px;
-
-            line-height:
-                1.9;
-
-            margin-bottom:
-                30px;
+            max-width: 800px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 25px;
         }
-
-
-        /* =========================================
-           SUB SECTION
-        ========================================= */
 
         .achievement-details {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(
-                    2,
-                    1fr
-                );
-
-            gap:
-                15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
         }
-
 
         .detail {
+            padding: 19px;
 
-            padding:
-                20px;
-
-            background:
-                rgba(
-                    255,
-                    255,
-                    255,
-                    0.025
-                );
-
-            border:
-                1px solid
-                rgba(
-                    255,
-                    255,
-                    255,
-                    0.07
-                );
-
-            border-radius:
-                14px;
+            background: #f7f9fc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
         }
-
 
         .detail-title {
-
-            color:
-                var(--blue);
-
-            font-size:
-                13px;
-
-            font-weight:
-                700;
-
-            margin-bottom:
-                8px;
+            color: #2874c9;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
-
 
         .detail p {
-
-            color:
-                var(--muted);
-
-            font-size:
-                13px;
-
-            line-height:
-                1.7;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
         }
 
+        /* FUTURE GOALS */
 
-        /* =========================================
-           FOOTER
-        ========================================= */
+        .goal-badge {
+            display: inline-block;
+            margin-bottom: 17px;
+            padding: 6px 11px;
+
+            color: #7658d5;
+            background: rgba(128, 103, 232, 0.08);
+            border: 1px solid rgba(128, 103, 232, 0.18);
+            border-radius: 999px;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .goal-card::before {
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+        }
+
+        .goal-card h2 span {
+            color: var(--purple);
+        }
+
+        .goal-card .achievement-number {
+            color: var(--purple);
+        }
+
+        .goal-card .detail-title {
+            color: var(--purple);
+        }
+
+        /* FOOTER */
 
         footer {
-
-            text-align:
-                center;
-
-            padding:
-                45px 20px;
-
-            border-top:
-                1px solid
-                var(--border);
-
-            color:
-                var(--muted);
-
-            font-size:
-                13px;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
         }
-
 
         footer span {
-
-            color:
-                var(--cyan);
-
-            font-weight:
-                600;
+            color: #009e8b;
+            font-weight: 600;
         }
 
-
-        /* =========================================
-           MOBILE
-        ========================================= */
+        /* MOBILE */
 
         @media (max-width: 900px) {
-
             .navbar {
-
-                flex-direction:
-                    column;
-
-                top:
-                    10px;
-
-                padding:
-                    11px;
+                flex-direction: column;
+                top: 10px;
+                padding: 11px;
             }
-
 
             .logo {
                 text-align: center;
             }
 
-
             main {
-                padding-top:
-                    200px;
+                padding-top: 200px;
             }
         }
-
 
         @media (max-width: 600px) {
-
             main {
-
-                width:
-                    calc(100% - 28px);
+                width: calc(100% - 28px);
             }
-
 
             .achievement {
-
-                padding:
-                    28px 22px;
-
-                border-radius:
-                    18px;
+                padding: 28px 22px;
+                border-radius: 18px;
             }
-
 
             .achievement-details {
-
-                grid-template-columns:
-                    1fr;
+                grid-template-columns: 1fr;
             }
-
 
             .achievement-description {
-
-                font-size:
-                    14px;
+                font-size: 14px;
             }
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
-    <!-- =========================================
-         NAVIGATION
-    ========================================= -->
-
     <header class="navbar">
-
-        <a
-            href="index.html"
-            class="logo"
-        >
-            Ali Asghar
-            <span>Ebrahimi</span>
+        <a href="index.html" class="logo">
+            Ali Asghar <span>Ebrahimi</span>
         </a>
 
-
         <nav class="nav-links">
-
-            <a href="about.html">
-                About Me
-            </a>
-
-            <a href="projects.html">
-                Projects
-            </a>
-
-            <a href="achievements.html">
-                Achievements
-            </a>
-
-            <a href="technologies.html">
-                Technologies
-            </a>
-
-            <a href="expertise.html">
-                Technical Expertise
-            </a>
-
-            <a href="certificates.html">
-                Certificates
-            </a>
-
-            <a href="links.html">
-                Personal Links
-            </a>
-
+            <a href="about.html">About Me</a>
+            <a href="projects.html">Projects</a>
+            <a href="achievements.html" class="active">Achievements</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="expertise.html">Technical Expertise</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="links.html">Personal Links</a>
         </nav>
-
     </header>
-
-
-
-    <!-- =========================================
-         MAIN
-    ========================================= -->
 
     <main>
 
-
         <section class="page-header">
-
             <div class="status">
-
                 <span class="status-dot"></span>
-
-                Achievements
-
+                Achievements & Future Goals
             </div>
 
-
-            <h1>
-                My Achievements
-            </h1>
-
+            <h1>My Achievements</h1>
 
             <p>
-                A collection of technical achievements,
-                discoveries, and milestones in my journey
-                through Artificial Intelligence and Deep Learning.
+                A collection of technical milestones, engineering ambitions,
+                and long-term goals in Artificial Intelligence, Deep Learning,
+                and Computer Vision.
             </p>
+        </section>
+
+        <section class="achievements-list">
+
+            <!-- ACHIEVEMENT 01 -->
+
+            <article class="achievement">
+                <div class="achievement-number">ACHIEVEMENT / 01</div>
+
+                <h2>
+                    Exploring the
+                    <span>Mathematical Foundations</span>
+                    of Artificial Intelligence
+                </h2>
+
+                <p class="achievement-description">
+                    Exploring the mathematical principles behind Deep Learning,
+                    neural networks, optimization, and machine learning algorithms.
+                    Building a strong theoretical foundation through independent
+                    study and practical implementation.
+                </p>
+
+                <div class="achievement-details">
+                    <div class="detail">
+                        <div class="detail-title">Learning & Implementation</div>
+                        <p>
+                            Studying core mathematical concepts and implementing
+                            learning algorithms through practical experiments.
+                        </p>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-title">Technical Focus</div>
+                        <p>
+                            Linear algebra, calculus, probability, optimization,
+                            neural networks, and Deep Learning.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FUTURE GOAL 02 -->
+
+            <article class="achievement goal-card">
+                <div class="achievement-number">FUTURE GOAL / 02</div>
+
+                <div class="goal-badge">Long-Term Engineering Goal</div>
+
+                <h2>
+                    Building
+                    <span>Advanced AI & Computer Vision</span>
+                    Projects
+                </h2>
+
+                <p class="achievement-description">
+                    Developing sophisticated and technically challenging projects
+                    in Deep Learning and Computer Vision, with an emphasis on
+                    original ideas, efficient architectures, model optimization,
+                    and real-world engineering applications.
+                </p>
+
+                <div class="achievement-details">
+                    <div class="detail">
+                        <div class="detail-title">Research & Development</div>
+                        <p>
+                            Designing, implementing, evaluating, and improving
+                            advanced machine learning and computer vision systems.
+                        </p>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-title">Engineering Objectives</div>
+                        <p>
+                            High-performance inference, efficient computation,
+                            reliable deployment, and measurable results.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FUTURE GOAL 03 -->
+
+            <article class="achievement goal-card">
+                <div class="achievement-number">FUTURE GOAL / 03</div>
+
+                <div class="goal-badge">Professional Career Goal</div>
+
+                <h2>
+                    Working with
+                    <span>Leading Technology Companies</span>
+                </h2>
+
+                <p class="achievement-description">
+                    Building the knowledge, engineering experience, and research
+                    capabilities needed to contribute to ambitious AI projects
+                    at internationally recognized technology companies.
+                </p>
+
+                <div class="achievement-details">
+                    <div class="detail">
+                        <div class="detail-title">Career Development</div>
+                        <p>
+                            Strengthening software engineering, research,
+                            problem-solving, and collaborative development skills.
+                        </p>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-title">Long-Term Vision</div>
+                        <p>
+                            Contributing to impactful AI systems and working
+                            alongside experienced engineers and researchers.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FUTURE GOAL 04 -->
+
+            <article class="achievement goal-card">
+                <div class="achievement-number">FUTURE GOAL / 04</div>
+
+                <div class="goal-badge">Competitive Achievement Goal</div>
+
+                <h2>
+                    Achieving Recognition in
+                    <span>Machine Learning Competitions</span>
+                </h2>
+
+                <p class="achievement-description">
+                    Participating in challenging machine learning competitions
+                    and aiming for outstanding results through rigorous
+                    experimentation, analytical thinking, and effective model
+                    development.
+                </p>
+
+                <div class="achievement-details">
+                    <div class="detail">
+                        <div class="detail-title">Competition Skills</div>
+                        <p>
+                            Data analysis, feature engineering, model selection,
+                            validation, experimentation, and optimization.
+                        </p>
+                    </div>
+
+                    <div class="detail">
+                        <div class="detail-title">Target</div>
+                        <p>
+                            Working toward strong rankings and recognition
+                            in reputable Machine Learning competitions.
+                        </p>
+                    </div>
+                </div>
+            </article>
 
         </section>
 
-
-
-        <!-- =========================================
-             ACHIEVEMENT #01
-        ========================================= -->
-
-        <article class="achievement">
-
-            <div class="achievement-number">
-                ACHIEVEMENT / 01
-            </div>
-
-
-            <h2>
-                Discovering the
-                <span>Mathematical Foundations</span>
-                of Artificial Intelligence
-            </h2>
-
-
-            <p class="achievement-description">
-
-                Exploring and understanding the mathematical
-                foundations behind Deep Learning, including
-                the concepts that make neural networks capable
-                of learning from data.
-
-            </p>
-
-
-            <div class="achievement-details">
-
-
-                <div class="detail">
-
-                    <div class="detail-title">
-                        Learning & Implementation
-                    </div>
-
-                    <p>
-
-                        Studying the mathematical concepts behind
-                        Deep Learning and implementing them through
-                        practical neural network models.
-
-                    </p>
-
-                </div>
-
-
-                <div class="detail">
-
-                    <div class="detail-title">
-                        Focus
-                    </div>
-
-                    <p>
-
-                        Mathematics, neural networks,
-                        optimization, and the foundations
-                        of Deep Learning.
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </article>
-
-
     </main>
 
-
-
-    <!-- =========================================
-         FOOTER
-    ========================================= -->
-
     <footer>
-
         © 2026
-
-        <span>
-            Ali Asghar Ebrahimi
-        </span>
-
+        <span>Ali Asghar Ebrahimi</span>
         · All rights reserved.
-
     </footer>
 
-
 </body>
-
 </html>
