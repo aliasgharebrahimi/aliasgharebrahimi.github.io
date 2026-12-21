@@ -1,931 +1,436 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="description" content="Personal Links — Ali Asghar Ebrahimi">
+    <meta name="author" content="Ali Asghar Ebrahimi">
 
-    <meta
-        name="description"
-        content="Personal Links — Ali Asghar Ebrahimi"
-    >
+    <title>Personal Links — Ali Asghar Ebrahimi</title>
 
-    <meta
-        name="author"
-        content="Ali Asghar Ebrahimi"
-    >
-
-    <title>
-        Personal Links — Ali Asghar Ebrahimi
-    </title>
-
-
-    <!-- Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
-
     <style>
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-
         :root {
-
-            --background: #05070d;
-
-            --text: #f5f7fa;
-
-            --muted: #8c96a8;
-
-            --cyan: #00f5d4;
-
-            --blue: #4cc9f0;
-
-            --purple: #8b5cf6;
-
-            --border:
-                rgba(255, 255, 255, 0.09);
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --navy: #101b32;
+            --navy-light: #1c2b49;
+            --text: #17243b;
+            --muted: #718096;
+            --cyan: #00bfa6;
+            --blue: #4285f4;
+            --purple: #8067e8;
+            --border: rgba(25, 45, 75, 0.09);
         }
-
 
         html {
             scroll-behavior: smooth;
         }
 
-
         body {
-
             min-height: 100vh;
-
-            font-family:
-                Inter,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
+            font-family: Inter, system-ui, -apple-system,
+                BlinkMacSystemFont, "Segoe UI", sans-serif;
 
             color: var(--text);
 
             background:
-
                 radial-gradient(
-                    circle at 15% 15%,
-                    rgba(0, 245, 212, 0.10),
+                    circle at 15% 20%,
+                    rgba(0, 191, 166, 0.09),
                     transparent 30%
                 ),
-
                 radial-gradient(
-                    circle at 85% 20%,
-                    rgba(139, 92, 246, 0.12),
+                    circle at 85% 25%,
+                    rgba(128, 103, 232, 0.09),
                     transparent 30%
                 ),
-
-                radial-gradient(
-                    circle at 50% 100%,
-                    rgba(76, 201, 240, 0.08),
-                    transparent 35%
-                ),
-
                 var(--background);
 
             overflow-x: hidden;
         }
 
-
-        /* =========================================
-           GRID BACKGROUND
-        ========================================= */
-
         body::before {
-
             content: "";
-
             position: fixed;
-
             inset: 0;
 
             background-image:
-
                 linear-gradient(
-                    rgba(255,255,255,0.025) 1px,
+                    rgba(25, 45, 75, 0.025) 1px,
                     transparent 1px
                 ),
-
                 linear-gradient(
                     90deg,
-                    rgba(255,255,255,0.025) 1px,
+                    rgba(25, 45, 75, 0.025) 1px,
                     transparent 1px
                 );
 
-            background-size: 60px 60px;
-
+            background-size: 55px 55px;
             pointer-events: none;
-
             z-index: -1;
         }
 
-
-        /* =========================================
-           NAVBAR
-        ========================================= */
+        /* NAVBAR */
 
         .navbar {
-
             position: fixed;
-
             top: 20px;
-
             left: 50%;
-
             transform: translateX(-50%);
 
-            width:
-                min(
-                    1250px,
-                    calc(100% - 30px)
-                );
-
+            width: min(1250px, calc(100% - 30px));
             padding: 15px 20px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: space-between;
-
             gap: 25px;
 
-            background:
-                rgba(5, 7, 13, 0.78);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
 
-            backdrop-filter:
-                blur(22px);
+            border: 1px solid var(--border);
+            border-radius: 17px;
 
-            -webkit-backdrop-filter:
-                blur(22px);
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 15px 50px
-                rgba(0, 0, 0, 0.30);
-
+            box-shadow: 0 8px 30px rgba(20, 35, 60, 0.06);
             z-index: 1000;
         }
 
-
         .logo {
-
-            color: var(--text);
-
+            color: var(--navy);
             text-decoration: none;
-
             font-size: 16px;
-
             font-weight: 750;
-
             white-space: nowrap;
         }
-
 
         .logo span {
             color: var(--cyan);
         }
 
-
         .nav-links {
-
             display: flex;
-
             align-items: center;
-
             gap: 4px;
-
             overflow-x: auto;
-
             scrollbar-width: none;
         }
-
 
         .nav-links::-webkit-scrollbar {
             display: none;
         }
 
-
         .nav-links a {
-
             color: var(--muted);
-
             text-decoration: none;
-
             font-size: 12px;
-
             font-weight: 600;
-
             white-space: nowrap;
-
             padding: 9px 11px;
-
             border-radius: 9px;
-
             transition: 0.25s ease;
         }
 
-
-        .nav-links a:hover {
-
-            color: var(--text);
-
-            background:
-                rgba(0, 245, 212, 0.08);
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--navy);
+            background: rgba(0, 191, 166, 0.09);
         }
 
-
-        /* =========================================
-           MAIN
-        ========================================= */
+        /* MAIN */
 
         main {
-
-            width:
-                min(
-                    850px,
-                    calc(100% - 36px)
-                );
-
-            margin:
-                0 auto;
-
-            padding:
-                170px 0 100px;
+            width: min(850px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 170px 0 100px;
         }
 
-
-        /* =========================================
-           PAGE HEADER
-        ========================================= */
+        /* PAGE HEADER */
 
         .page-header {
-
-            margin-bottom:
-                45px;
-
-            text-align:
-                center;
+            margin-bottom: 45px;
+            text-align: center;
         }
-
 
         .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
 
-            display:
-                inline-flex;
+            padding: 9px 15px;
+            margin-bottom: 25px;
 
-            align-items:
-                center;
+            color: #009e8b;
+            background: rgba(0, 191, 166, 0.07);
+            border: 1px solid rgba(0, 191, 166, 0.18);
+            border-radius: 999px;
 
-            gap:
-                10px;
-
-            padding:
-                9px 15px;
-
-            margin-bottom:
-                25px;
-
-            color:
-                var(--cyan);
-
-            background:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.045
-                );
-
-            border:
-                1px solid
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.18
-                );
-
-            border-radius:
-                999px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                650;
+            font-size: 12px;
+            font-weight: 650;
         }
-
 
         .status-dot {
-
-            width:
-                7px;
-
-            height:
-                7px;
-
-            border-radius:
-                50%;
-
-            background:
-                var(--cyan);
-
-            box-shadow:
-                0 0 14px
-                var(--cyan);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px rgba(0, 191, 166, 0.4);
         }
-
 
         .page-header h1 {
+            font-size: clamp(48px, 8vw, 78px);
+            line-height: 0.95;
+            letter-spacing: -0.06em;
+            margin-bottom: 22px;
 
-            font-size:
-                clamp(
-                    48px,
-                    8vw,
-                    78px
-                );
+            background: linear-gradient(
+                110deg,
+                #14233e 10%,
+                #087e83 55%,
+                #8067e8 100%
+            );
 
-            line-height:
-                0.95;
-
-            letter-spacing:
-                -0.06em;
-
-            margin-bottom:
-                22px;
-
-            background:
-
-                linear-gradient(
-                    110deg,
-                    #ffffff 10%,
-                    #a8fff3 48%,
-                    #8b5cf6 100%
-                );
-
-            -webkit-background-clip:
-                text;
-
-            background-clip:
-                text;
-
-            color:
-                transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-
 
         .page-header p {
+            max-width: 650px;
+            margin: 0 auto;
 
-            color:
-                var(--muted);
-
-            font-size:
-                15px;
-
-            line-height:
-                1.8;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
         }
 
-
-        /* =========================================
-           LINKS
-        ========================================= */
+        /* SOCIAL LINKS */
 
         .links-container {
-
-            display:
-                flex;
-
-            flex-direction:
-                column;
-
-            gap:
-                15px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-
         .social-link {
+            position: relative;
 
-            position:
-                relative;
+            display: flex;
+            align-items: center;
+            gap: 18px;
 
-            display:
-                flex;
+            padding: 20px 23px;
 
-            align-items:
-                center;
+            color: var(--text);
+            text-decoration: none;
 
-            gap:
-                18px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
 
-            padding:
-                20px 23px;
+            box-shadow: 0 8px 25px rgba(20, 35, 60, 0.035);
 
-            color:
-                var(--text);
-
-            text-decoration:
-                none;
-
-            background:
-
-                linear-gradient(
-                    145deg,
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        0.055
-                    ),
-                    rgba(
-                        255,
-                        255,
-                        255,
-                        0.012
-                    )
-                );
-
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
-                17px;
-
-            backdrop-filter:
-                blur(16px);
-
-            -webkit-backdrop-filter:
-                blur(16px);
-
-            overflow:
-                hidden;
+            overflow: hidden;
 
             transition:
                 transform 0.28s ease,
                 border-color 0.28s ease,
-                background 0.28s ease,
                 box-shadow 0.28s ease;
         }
-
-
-        .social-link::before {
-
-            content:
-                "";
-
-            position:
-                absolute;
-
-            top:
-                0;
-
-            left:
-                -120%;
-
-            width:
-                100%;
-
-            height:
-                100%;
-
-            background:
-
-                linear-gradient(
-                    90deg,
-                    transparent,
-                    rgba(
-                        0,
-                        245,
-                        212,
-                        0.08
-                    ),
-                    transparent
-                );
-
-            transition:
-                left 0.6s ease;
-        }
-
-
+.link-icon.youtube {
+    color: #ff0000;
+    background: rgba(255, 0, 0, 0.08);
+}
         .social-link:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 191, 166, 0.35);
 
-            transform:
-                translateY(-5px)
-                scale(1.01);
-
-            border-color:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.30
-                );
-
-            background:
-
-                linear-gradient(
-                    145deg,
-                    rgba(
-                        0,
-                        245,
-                        212,
-                        0.07
-                    ),
-                    rgba(
-                        139,
-                        92,
-                        246,
-                        0.06
-                    )
-                );
-
-            box-shadow:
-
-                0 18px 45px
-                rgba(
-                    0,
-                    0,
-                    0,
-                    0.28
-                ),
-
-                0 0 30px
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.05
-                );
+            box-shadow: 0 16px 35px rgba(20, 35, 60, 0.09);
         }
-
-
-        .social-link:hover::before {
-            left: 120%;
-        }
-
-
-        /* =========================================
-           SOCIAL ICON
-        ========================================= */
 
         .social-icon {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
 
-            width:
-                55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-            height:
-                55px;
+            border: 1px solid rgba(0, 191, 166, 0.16);
+            border-radius: 14px;
 
-            flex-shrink:
-                0;
+            background: rgba(0, 191, 166, 0.055);
+            color: #009e8b;
 
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            border:
-                1px solid
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.16
-                );
-
-            border-radius:
-                14px;
-
-            background:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.045
-                );
-
-            color:
-                var(--cyan);
-
-            font-size:
-                25px;
-
-            transition:
-                0.28s ease;
+            font-size: 24px;
+            transition: 0.28s ease;
         }
-
 
         .social-link:hover .social-icon {
-
-            transform:
-                scale(1.08);
-
-            background:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.10
-                );
-
-            border-color:
-                rgba(
-                    0,
-                    245,
-                    212,
-                    0.35
-                );
+            transform: scale(1.07);
+            background: rgba(0, 191, 166, 0.11);
+            border-color: rgba(0, 191, 166, 0.35);
         }
-
-
-        /* =========================================
-           SOCIAL INFO
-        ========================================= */
 
         .social-info {
-
-            flex:
-                1;
+            flex: 1;
+            min-width: 0;
         }
-
 
         .social-name {
-
-            font-size:
-                17px;
-
-            font-weight:
-                750;
-
-            margin-bottom:
-                5px;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 5px;
         }
-
 
         .social-description {
-
-            color:
-                var(--muted);
-
-            font-size:
-                12px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
         }
-
 
         .arrow {
-
-            color:
-                var(--muted);
-
-            font-size:
-                17px;
-
-            transition:
-                0.25s ease;
+            color: #a0aaba;
+            font-size: 17px;
+            transition: 0.25s ease;
         }
-
 
         .social-link:hover .arrow {
-
-            color:
-                var(--cyan);
-
-            transform:
-                translateX(5px);
+            color: #009e8b;
+            transform: translateX(5px);
         }
 
-
-        /* =========================================
-           FOOTER
-        ========================================= */
+        /* FOOTER */
 
         footer {
-
-            text-align:
-                center;
-
-            padding:
-                45px 20px;
-
-            border-top:
-                1px solid var(--border);
-
-            color:
-                var(--muted);
-
-            font-size:
-                13px;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
         }
-
 
         footer span {
-
-            color:
-                var(--cyan);
-
-            font-weight:
-                600;
+            color: #009e8b;
+            font-weight: 600;
         }
 
-
-        /* =========================================
-           MOBILE
-        ========================================= */
+        /* MOBILE */
 
         @media (max-width: 900px) {
-
             .navbar {
-
-                flex-direction:
-                    column;
-
-                top:
-                    10px;
-
-                padding:
-                    11px;
+                flex-direction: column;
+                top: 10px;
+                padding: 11px;
             }
-
 
             .logo {
                 text-align: center;
             }
 
-
             main {
-                padding-top:
-                    200px;
+                padding-top: 200px;
             }
         }
 
-
         @media (max-width: 500px) {
-
             main {
-
-                width:
-                    calc(100% - 28px);
-
-                padding-top:
-                    205px;
+                width: calc(100% - 28px);
+                padding-top: 205px;
             }
-
 
             .social-link {
-
-                padding:
-                    17px;
+                padding: 17px;
+                gap: 13px;
             }
-
 
             .social-icon {
-
-                width:
-                    48px;
-
-                height:
-                    48px;
-
-                font-size:
-                    22px;
+                width: 48px;
+                height: 48px;
+                font-size: 21px;
             }
-
 
             .social-name {
                 font-size: 15px;
             }
 
-
             .social-description {
                 font-size: 11px;
             }
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
-    <!-- =========================================
-         NAVIGATION
-    ========================================= -->
+    <!-- NAVIGATION -->
 
     <header class="navbar">
 
-        <a
-            href="index.html"
-            class="logo"
-        >
+        <a href="index.html" class="logo">
             Ali Asghar
             <span>Ebrahimi</span>
         </a>
 
-
         <nav class="nav-links">
 
-            <a href="about.html">
-                About Me
-            </a>
-
-            <a href="projects.html">
-                Projects
-            </a>
-
-            <a href="achievements.html">
-                Achievements
-            </a>
-
-            <a href="technologies.html">
-                Technologies
-            </a>
-
-            <a href="expertise.html">
-                Technical Expertise
-            </a>
-
-            <a href="certificates.html">
-                Certificates
-            </a>
-
-            <a href="links.html">
-                Personal Links
-            </a>
+            <a href="about.html">About Me</a>
+            <a href="projects.html">Projects</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="technologies.html">Technologies</a>
+            <a href="expertise.html">Technical Expertise</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="links.html" class="active">Personal Links</a>
 
         </nav>
 
     </header>
 
-
-    <!-- =========================================
-         MAIN
-    ========================================= -->
+    <!-- MAIN -->
 
     <main>
-
 
         <section class="page-header">
 
             <div class="status">
-
                 <span class="status-dot"></span>
-
                 Personal Links
-
             </div>
 
-
-            <h1>
-                Find Me Online
-            </h1>
-
+            <h1>Find Me Online</h1>
 
             <p>
                 My personal and professional profiles,
-                projects, and content across different platforms.
+                research projects, code repositories,
+                and technical contributions across different platforms.
             </p>
 
         </section>
 
-
-
-        <!-- =========================================
-             SOCIAL LINKS
-        ========================================= -->
+        <!-- SOCIAL LINKS -->
 
         <section class="links-container">
-
 
             <!-- GitHub -->
 
@@ -935,34 +440,19 @@
                 rel="noopener noreferrer"
                 class="social-link"
             >
-
                 <div class="social-icon">
-
                     <i class="fa-brands fa-github"></i>
-
                 </div>
 
-
                 <div class="social-info">
-
-                    <div class="social-name">
-                        GitHub
-                    </div>
-
+                    <div class="social-name">GitHub</div>
                     <div class="social-description">
                         My projects, source code, and repositories
                     </div>
-
                 </div>
 
-
-                <div class="arrow">
-                    →
-                </div>
-
+                <div class="arrow">→</div>
             </a>
-
-
 
             <!-- LinkedIn -->
 
@@ -972,108 +462,118 @@
                 rel="noopener noreferrer"
                 class="social-link"
             >
-
                 <div class="social-icon">
-
                     <i class="fa-brands fa-linkedin"></i>
-
                 </div>
 
-
                 <div class="social-info">
-
-                    <div class="social-name">
-                        LinkedIn
-                    </div>
-
+                    <div class="social-name">LinkedIn</div>
                     <div class="social-description">
                         My professional profile and experience
                     </div>
-
                 </div>
 
-
-                <div class="arrow">
-                    →
-                </div>
-
+                <div class="arrow">→</div>
             </a>
-
-
-
-            <!-- YouTube -->
-
-            <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-            >
-
-                <div class="social-icon">
-
-                    <i class="fa-brands fa-youtube"></i>
-
-                </div>
-
-
-                <div class="social-info">
-
-                    <div class="social-name">
-                        YouTube
-                    </div>
-
-                    <div class="social-description">
-                        Videos, tutorials, and AI content
-                    </div>
-
-                </div>
-
-
-                <div class="arrow">
-                    →
-                </div>
-
-            </a>
-
-
 
             <!-- X -->
 
             <a
-                href="#"
+                href="https://x.com/aliasgharerx"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-link"
             >
-
                 <div class="social-icon">
-
                     <i class="fa-brands fa-x-twitter"></i>
-
                 </div>
 
-
                 <div class="social-info">
-
-                    <div class="social-name">
-                        X
-                    </div>
-
+                    <div class="social-name">X</div>
                     <div class="social-description">
                         Updates, ideas, and technical posts
                     </div>
-
                 </div>
 
-
-                <div class="arrow">
-                    →
-                </div>
-
+                <div class="arrow">→</div>
             </a>
 
+ <a href="#" class="link-card" target="_blank" rel="noopener noreferrer">
+    <div class="link-icon">
+        <i class="fa-brands fa-youtube"></i>
+    </div>
+    <div class="link-info">
+        <h3>YouTube</h3>
+        <p>Video content and tutorials</p>
+    </div>
+    <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+</a>
 
+            <!-- Gitee -->
+
+            <a
+                href="https://gitee.com/aliasgharebrahimi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+            >
+                <div class="social-icon">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+
+                <div class="social-info">
+                    <div class="social-name">Gitee</div>
+                    <div class="social-description">
+                        Code repositories and open-source development
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+            </a>
+
+            <!-- Stack Overflow -->
+
+            <a
+                href="https://stackoverflow.com/users/33293387/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+            >
+                <div class="social-icon">
+                    <i class="fa-brands fa-stack-overflow"></i>
+                </div>
+
+                <div class="social-info">
+                    <div class="social-name">Stack Overflow</div>
+                    <div class="social-description">
+                        Programming knowledge, technical questions, and answers
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+            </a>
+
+            <!-- Kaggle -->
+
+            <a
+                href="https://www.kaggle.com/aliasgharebrahimi1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+            >
+                <div class="social-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div class="social-info">
+                    <div class="social-name">Kaggle</div>
+                    <div class="social-description">
+                        Machine Learning competitions, datasets, and experiments
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+            </a>
 
             <!-- GitLab -->
 
@@ -1083,92 +583,51 @@
                 rel="noopener noreferrer"
                 class="social-link"
             >
-
                 <div class="social-icon">
-
                     <i class="fa-brands fa-gitlab"></i>
-
                 </div>
 
-
                 <div class="social-info">
-
-                    <div class="social-name">
-                        GitLab
-                    </div>
-
+                    <div class="social-name">GitLab</div>
                     <div class="social-description">
                         Code repositories and development projects
                     </div>
-
                 </div>
 
-
-                <div class="arrow">
-                    →
-                </div>
-
+                <div class="arrow">→</div>
             </a>
 
-            <!-- EMACV -->
+            <!-- Email -->
 
-<a
-    href="https://emacv.ir"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="social-link"
->
+            <a
+                href="mailto:aliasghare1.ai@gmail.com"
+                class="social-link"
+            >
+                <div class="social-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
 
-    <div class="social-icon">
+                <div class="social-info">
+                    <div class="social-name">Email</div>
+                    <div class="social-description">
+                        aliasghare1.ai@gmail.com
+                    </div>
+                </div>
 
-        <i class="fa-solid fa-brain"></i>
-
-    </div>
-
-
-    <div class="social-info">
-
-        <div class="social-name">
-            EMACV
-        </div>
-
-        <div class="social-description">
-            My AI platform for advanced computer vision and intelligent systems
-        </div>
-
-    </div>
-
-
-    <div class="arrow">
-        →
-    </div>
-
-</a>
-
+                <div class="arrow">→</div>
+            </a>
 
         </section>
 
-
     </main>
 
-
-    <!-- =========================================
-         FOOTER
-    ========================================= -->
+    <!-- FOOTER -->
 
     <footer>
-
         © 2026
-
-        <span>
-            Ali Asghar Ebrahimi
-        </span>
-
+        <span>Ali Asghar Ebrahimi</span>
         · All rights reserved.
-
     </footer>
 
-
 </body>
-
 </html>
