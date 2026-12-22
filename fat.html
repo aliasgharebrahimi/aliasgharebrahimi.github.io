@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روزت مبارک ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #29204f, #090917 75%);
+    overflow: hidden;
+    font-family: 'Lalezar', cursive;
+}
+
+.container {
+    text-align: center;
+    animation: appear 1.5s ease;
+}
+
+h1 {
+    font-size: clamp(55px, 12vw, 120px);
+    background: linear-gradient(
+        90deg,
+        #ff77c8,
+        #ffffff,
+        #b28dff,
+        #ff77c8
+    );
+    background-size: 300%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: gradient 4s infinite linear,
+               glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #d6c9ff;
+    font-size: 24px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    font-size: 55px;
+    margin-top: 25px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.particle {
+    position: absolute;
+    color: #ff9de2;
+    font-size: 20px;
+    animation: float 5s infinite ease-in-out;
+}
+
+@keyframes gradient {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 10px #d77cff); }
+    to { filter: drop-shadow(0 0 35px #ff70cb); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); opacity: .3; }
+    50% { transform: translateY(-35px); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particle" style="top:15%;left:15%">✦</div>
+<div class="particle" style="top:75%;left:25%">✧</div>
+<div class="particle" style="top:20%;right:20%">✦</div>
+<div class="particle" style="top:80%;right:15%">✧</div>
+
+<div class="container">
+    <h1>روزت مبارک</h1>
+    <p class="subtitle">امیدوارم همیشه بدرخشی ✨</p>
+    <div class="heart">❤️</div>
+</div>
+
+</body>
+</html>
